@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
-import Svg, { Line, Polygon, Polyline, Rect, Path } from 'react-native-svg';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import Svg, { Line, Polygon, Polyline, Path } from 'react-native-svg';
 import { useRouter } from 'expo-router';
 import { AppStatusBar, ScreenHeader, TerminalCard, VaultButton, BottomNav, KYCBadge, ChainSelector } from '../components';
-import { useMultiChainStore, shortAddr, fmtUsd, getTotalPortfolioValue } from '../store/multiChainStore';
+import { useMultiChainStore, fmtUsd, getTotalPortfolioValue } from '../store/multiChainStore';
 import { Colors } from '../constants/colors';
 import { CHAINS } from '../constants/chains';
 
@@ -13,24 +13,15 @@ export default function MultiChainDashboard() {
     kyc,
     activeChainId,
     getActiveChain,
-    getActiveAddress,
     getActiveBalance,
     getChainTransactions,
     balances,
   } = useMultiChainStore();
 
-  const [copied, setCopied] = React.useState(false);
-
   const activeChain = getActiveChain();
-  const address = getActiveAddress();
   const balance = getActiveBalance();
   const txs = getChainTransactions(activeChainId);
   const totalPortfolioValue = getTotalPortfolioValue(balances);
-
-  const handleCopy = () => {
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const handleNavigate = (screen: string) => {
     router.push(`/${screen}`);
@@ -39,7 +30,7 @@ export default function MultiChainDashboard() {
   return (
     <View style={styles.container}>
       <AppStatusBar />
-      <ScreenHeader title="Multi-Chain Wallet" subtitle="> all networks active" />
+      <ScreenHeader title="Multi-Chain Wallet" subtitle="> demo session — sample data" />
 
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
         {/* Chain Selector */}
@@ -70,16 +61,10 @@ export default function MultiChainDashboard() {
           </Text>
           <Text style={styles.balanceUsd}>≈ {fmtUsd(balance?.usdValue || 0)}</Text>
 
-          {/* Address Row */}
-          <TouchableOpacity onPress={handleCopy} style={styles.addressRow}>
-            <Text style={[styles.addressText, copied && styles.addressCopied]}>
-              {copied ? '✓ copied to clipboard' : shortAddr(address)}
-            </Text>
-            <Svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-              <Rect x="9" y="9" width="13" height="13" rx="1" stroke={Colors.textDim} strokeWidth="1.5" strokeLinecap="square"/>
-              <Path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke={Colors.textDim} strokeWidth="1.5" strokeLinecap="square"/>
-            </Svg>
-          </TouchableOpacity>
+          {/* No address: the demo holds no wallet keys */}
+          <View style={styles.addressRow}>
+            <Text style={styles.addressText}>no address in demo</Text>
+          </View>
         </TerminalCard>
 
         {/* Quick Actions */}
@@ -293,9 +278,6 @@ const styles = StyleSheet.create({
     fontFamily: 'System',
     fontSize: 10,
     color: Colors.cyanAccent,
-  },
-  addressCopied: {
-    color: Colors.greenPrimary,
   },
   actionsGrid: {
     flexDirection: 'row',

@@ -1,23 +1,16 @@
 import React from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
-import Svg, { Line, Polygon, Polyline, Rect, Path } from 'react-native-svg';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import Svg, { Line, Polygon, Polyline, Path } from 'react-native-svg';
 import { useRouter } from 'expo-router';
 import { AppStatusBar, ScreenHeader, TerminalCard, VaultButton, BottomNav, KYCBadge } from '../components';
-import { useAppStore, shortAddr, fmtUsd } from '../store/appStore';
+import { useAppStore, fmtUsd } from '../store/appStore';
 import { Colors } from '../constants/colors';
 
 export default function WalletDashboard() {
   const router = useRouter();
-  const { balanceEth, ethPrice, address, txs, kyc } = useAppStore();
-  const [copied, setCopied] = React.useState(false);
+  const { balanceEth, ethPrice, txs, kyc } = useAppStore();
 
   const usdTotal = balanceEth * ethPrice;
-  const displayAddress = shortAddr(address);
-
-  const handleCopy = () => {
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const handleNavigate = (screen: string) => {
     router.push(`/${screen}`);
@@ -26,7 +19,7 @@ export default function WalletDashboard() {
   return (
     <View style={styles.container}>
       <AppStatusBar />
-      <ScreenHeader title="Wallet Dashboard" subtitle="> session active — mainnet" />
+      <ScreenHeader title="Wallet Dashboard" subtitle="> demo session — sample data" />
 
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
         {/* Balance Card */}
@@ -37,20 +30,14 @@ export default function WalletDashboard() {
 
           <View style={styles.networkRow}>
             <View style={styles.statusDot} />
-            <Text style={styles.networkText}>ETHEREUM MAINNET</Text>
+            <Text style={styles.networkText}>ETHEREUM (SIMULATED)</Text>
             <KYCBadge status={kyc} />
           </View>
 
-          {/* Address Row */}
-          <TouchableOpacity onPress={handleCopy} style={styles.addressRow}>
-            <Text style={[styles.addressText, copied && styles.addressCopied]}>
-              {copied ? '✓ copied to clipboard' : displayAddress}
-            </Text>
-            <Svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-              <Rect x="9" y="9" width="13" height="13" rx="1" stroke={Colors.textDim} strokeWidth="1.5" strokeLinecap="square"/>
-              <Path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke={Colors.textDim} strokeWidth="1.5" strokeLinecap="square"/>
-            </Svg>
-          </TouchableOpacity>
+          {/* No address: the demo holds no wallet keys */}
+          <View style={styles.addressRow}>
+            <Text style={styles.addressText}>no address in demo</Text>
+          </View>
         </TerminalCard>
 
         {/* Quick Actions */}
@@ -202,9 +189,6 @@ const styles = StyleSheet.create({
     fontFamily: 'System',
     fontSize: 10,
     color: Colors.cyanAccent,
-  },
-  addressCopied: {
-    color: Colors.greenPrimary,
   },
   actionsGrid: {
     flexDirection: 'row',

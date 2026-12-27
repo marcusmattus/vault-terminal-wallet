@@ -2,6 +2,10 @@
 
 A cyberpunk-themed crypto wallet app built with Expo and React Native, implementing the Vault Terminal Wallet design system.
 
+> **Demo only.** This app is a design prototype. Balances, transactions, risk
+> scans, KYC and Face ID are simulated. It holds no keys and has no receive
+> address, so never send funds to it.
+
 ## Features
 
 - **Terminal Boot Screen** - Animated splash with boot log
@@ -10,7 +14,7 @@ A cyberpunk-themed crypto wallet app built with Expo and React Native, implement
 - **Chain Selector** - Switch between EVM, Solana, Bitcoin, and Sui chains
 - **Wallet Dashboard** - Balance card, quick actions, transaction history
 - **Send Crypto** - Send flow with live risk scan animation
-- **Receive** - QR code display and address sharing
+- **Receive** - Notice that the demo has no receive address
 - **Security Scanner** - Real-time blockchain address risk analysis
 - **KYC Status** - Verification tier levels and session log
 - **Security Centre** - Biometrics, spending limits, trusted devices
@@ -114,7 +118,6 @@ npm run android
 - ETH balance display
 - Quick send/receive actions
 - Recent transaction history
-- Copy address functionality
 
 ### Send Crypto
 - Address input with validation
@@ -123,10 +126,7 @@ npm run android
 - Transaction confirmation
 
 ### Receive
-- QR code generation
-- Asset selector (ETH/USDC)
-- Address display and copy
-- Network warning
+- Notice that the demo has no receive address
 
 ### KYC Status
 - Verification tier levels
@@ -161,11 +161,8 @@ npm run android
 - Transaction confirmation with full details
 
 ### Multi-Chain Receive
-- Deterministic QR code generation
-- Chain-specific address formats
-- Network warnings to prevent wrong-chain transfers
-- Copy/share functionality
-- Security tips for receiving crypto
+- Notice that the demo has no receive address
+- Network details for the selected chain
 
 ### Security Scanner
 - Real-time blockchain address analysis

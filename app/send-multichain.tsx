@@ -13,14 +13,12 @@ export default function SendMultiChain() {
   const router = useRouter();
   const {
     getActiveChain,
-    getActiveAddress,
     getActiveBalance,
     addTransaction,
     updateBalance,
   } = useMultiChainStore();
 
   const activeChain = getActiveChain();
-  const fromAddress = getActiveAddress();
   const balance = getActiveBalance();
 
   const [step, setStep] = useState<Step>('form');
@@ -72,7 +70,7 @@ export default function SendMultiChain() {
 
     // Send transaction
     const result = await sendTransaction(
-      fromAddress,
+      'DEMO WALLET',
       toAddress,
       amount,
       activeChain.type,
@@ -88,7 +86,7 @@ export default function SendMultiChain() {
       amount: `-${amount}`,
       usd: `-${fmtUsd(usdValue)}`,
       to: shortAddr(toAddress),
-      from: shortAddr(fromAddress),
+      from: 'DEMO WALLET',
       time: 'JUST NOW',
       risk: riskAnalysis?.score || 0,
       chainId: activeChain.id,
@@ -110,7 +108,7 @@ export default function SendMultiChain() {
       <AppStatusBar />
       <ScreenHeader
         title="Send Crypto"
-        subtitle={`> ${activeChain.type} network`}
+        subtitle="> simulated — nothing is sent"
         onBack={() => router.back()}
       />
 
@@ -211,7 +209,7 @@ export default function SendMultiChain() {
               <Text style={styles.summaryLabel}>TRANSACTION SUMMARY</Text>
               {[
                 ['NETWORK', activeChain.name],
-                ['FROM', shortAddr(fromAddress)],
+                ['FROM', 'DEMO WALLET'],
                 ['TO', shortAddr(toAddress)],
                 ['AMOUNT', `${amount} ${activeChain.symbol}`],
                 ['VALUE', `≈ $${((parseFloat(amount)) * (balance?.price || 0)).toFixed(2)} USD`],
@@ -226,7 +224,7 @@ export default function SendMultiChain() {
             </TerminalCard>
 
             <VaultButton onPress={handleConfirm}>
-              CONFIRM & SIGN
+              SIMULATE SEND
             </VaultButton>
             <VaultButton variant="ghost" onPress={() => setStep('form')}>
               CANCEL
@@ -237,19 +235,14 @@ export default function SendMultiChain() {
         {/* Success */}
         {step === 'success' && txResult && (
           <TerminalCard glow style={styles.successCard}>
-            <Text style={styles.successTitle}>TRANSACTION SENT</Text>
+            <Text style={styles.successTitle}>SIMULATION COMPLETE</Text>
             <View style={styles.successDetails}>
               <Text style={styles.successChain}>{activeChain.name}</Text>
               <Text style={styles.successAmount}>
                 {amount} {activeChain.symbol}
               </Text>
             </View>
-            <Text style={styles.txHash}>
-              TX: {txResult.txHash?.slice(0, 16)}...{txResult.txHash?.slice(-8)}
-            </Text>
-            <Text style={styles.explorerLink}>
-              View on {activeChain.name} Explorer
-            </Text>
+            <Text style={styles.txHash}>No transaction was signed or sent.</Text>
             <VaultButton small onPress={() => router.back()} style={{ marginTop: 16 }}>
               BACK TO WALLET
             </VaultButton>
@@ -444,11 +437,5 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: Colors.cyanAccent,
     marginBottom: 8,
-  },
-  explorerLink: {
-    fontFamily: 'System',
-    fontSize: 9,
-    color: Colors.textDim,
-    textDecorationLine: 'underline',
   },
 });

@@ -105,7 +105,7 @@ export default function Unlock() {
               styles.faceStatus,
               { color: faceState === 'ok' ? accent : Colors.textMuted }
             ]}>
-              {faceState === 'idle' ? 'TAP TO AUTHENTICATE' : faceState === 'scanning' ? 'SCANNING...' : '✓ UNLOCKED'}
+              {faceState === 'idle' ? 'TAP TO SIMULATE FACE ID' : faceState === 'scanning' ? 'SCANNING...' : '✓ UNLOCKED'}
             </Text>
             <TouchableOpacity onPress={() => setMode('pin')}>
               <Text style={styles.usePinLink}>USE PIN INSTEAD</Text>
