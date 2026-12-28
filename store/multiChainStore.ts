@@ -8,11 +8,6 @@ export interface ChainBalance {
   price: number;
 }
 
-export interface WalletAddress {
-  chainId: string;
-  address: string;
-}
-
 export interface Transaction {
   type: 'send' | 'receive';
   asset: string;
@@ -42,9 +37,6 @@ export interface MultiChainState {
   // Active chain
   activeChainId: string;
 
-  // Wallet addresses (one per chain)
-  addresses: WalletAddress[];
-
   // Balances for all chains
   balances: ChainBalance[];
 
@@ -63,7 +55,6 @@ export interface MultiChainState {
   addTransaction: (tx: Transaction) => void;
   updateBalance: (chainId: string, balance: number, price: number) => void;
   getActiveChain: () => Chain;
-  getActiveAddress: () => string;
   getActiveBalance: () => ChainBalance | undefined;
   getChainTransactions: (chainId: string) => Transaction[];
   toggleBiometric: () => void;
@@ -72,18 +63,6 @@ export interface MultiChainState {
 }
 
 // Initial mock data
-const initialAddresses: WalletAddress[] = [
-  { chainId: 'ethereum', address: '0x4f3a8b2c9d2e1f07a6b39f04c2a18d3e10b4f3a8b' },
-  { chainId: 'polygon', address: '0x4f3a8b2c9d2e1f07a6b39f04c2a18d3e10b4f3a8b' },
-  { chainId: 'bsc', address: '0x4f3a8b2c9d2e1f07a6b39f04c2a18d3e10b4f3a8b' },
-  { chainId: 'arbitrum', address: '0x4f3a8b2c9d2e1f07a6b39f04c2a18d3e10b4f3a8b' },
-  { chainId: 'optimism', address: '0x4f3a8b2c9d2e1f07a6b39f04c2a18d3e10b4f3a8b' },
-  { chainId: 'avalanche', address: '0x4f3a8b2c9d2e1f07a6b39f04c2a18d3e10b4f3a8b' },
-  { chainId: 'solana', address: 'Hvj8E7LKCBNz3K5wNbQQwGPz3rF5V7YhKjZk9XqQ7rXC' },
-  { chainId: 'bitcoin', address: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh' },
-  { chainId: 'sui', address: '0x5e4f5c2c8e6a3b1f7c9d8e2f4a6b8c1d3e5f7a9b2c4d6e8f1a3b5c7d9e2f4a6' },
-];
-
 const initialBalances: ChainBalance[] = [
   { chainId: 'ethereum', balance: 1.38204, price: 3489.00, usdValue: 4822.45 },
   { chainId: 'polygon', balance: 245.67, price: 0.82, usdValue: 201.45 },
@@ -99,10 +78,10 @@ const initialBalances: ChainBalance[] = [
 const initialTransactions: Transaction[] = [
   { type: 'send', asset: 'ETH', amount: '-0.15000000', usd: '-$524.10', to: '0xAb1C...77fF', time: '14:32', risk: 8, chainId: 'ethereum', status: 'confirmed' },
   { type: 'receive', asset: 'ETH', amount: '+0.50000000', usd: '+$1,745.50', to: '0x9e2D...3aB0', time: '11:15', risk: 5, chainId: 'ethereum', status: 'confirmed' },
-  { type: 'send', asset: 'SOL', amount: '-2.50000000', usd: '-$355.75', to: 'Hvj8E7LK...Q7rXC', time: '10:42', risk: 12, chainId: 'solana', status: 'confirmed' },
-  { type: 'receive', asset: 'BTC', amount: '+0.00500000', usd: '+$336.70', to: 'bc1qxy2k...hx0wlh', time: 'YESTERDAY', risk: 3, chainId: 'bitcoin', status: 'confirmed' },
+  { type: 'send', asset: 'SOL', amount: '-2.50000000', usd: '-$355.75', to: 'DemoSoL1...4demo', time: '10:42', risk: 12, chainId: 'solana', status: 'confirmed' },
+  { type: 'receive', asset: 'BTC', amount: '+0.00500000', usd: '+$336.70', to: 'bc1qdemo...00demo', time: 'YESTERDAY', risk: 3, chainId: 'bitcoin', status: 'confirmed' },
   { type: 'send', asset: 'MATIC', amount: '-50.00', usd: '-$41.00', to: '0x7f1A...c92E', time: 'YESTERDAY', risk: 7, chainId: 'polygon', status: 'confirmed' },
-  { type: 'receive', asset: 'SUI', amount: '+100.00', usd: '+$145.00', to: '0x5e4f5c...4a6', time: '2 DAYS AGO', risk: 4, chainId: 'sui', status: 'confirmed' },
+  { type: 'receive', asset: 'SUI', amount: '+100.00', usd: '+$145.00', to: '0xDEM0...0000', time: '2 DAYS AGO', risk: 4, chainId: 'sui', status: 'confirmed' },
 ];
 
 export const useMultiChainStore = create<MultiChainState>((set, get) => ({
@@ -110,7 +89,6 @@ export const useMultiChainStore = create<MultiChainState>((set, get) => ({
   unlocked: false,
   kyc: 'FULL_VERIFIED',
   activeChainId: 'ethereum',
-  addresses: initialAddresses,
   balances: initialBalances,
   transactions: initialTransactions,
   biometricEnabled: true,
@@ -161,12 +139,6 @@ export const useMultiChainStore = create<MultiChainState>((set, get) => ({
   getActiveChain: () => {
     const state = get();
     return CHAINS[state.activeChainId.toUpperCase()] || CHAINS.ETHEREUM;
-  },
-
-  getActiveAddress: () => {
-    const state = get();
-    const wallet = state.addresses.find(a => a.chainId === state.activeChainId);
-    return wallet?.address || '';
   },
 
   getActiveBalance: () => {

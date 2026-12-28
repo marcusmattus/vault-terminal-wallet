@@ -1,5 +1,11 @@
 # Vault Terminal Wallet - Implementation Guide
 
+> **Demo only.** This app is a design prototype. Balances, transactions, risk
+> scans, KYC and Face ID are simulated. It holds no keys and has no receive
+> address, so never send funds to it.
+>
+> The QR code and address display described below have been removed.
+
 ## ✅ Implementation Complete
 
 This document outlines the complete implementation of the Vault Terminal Wallet design system in React Native with Expo.

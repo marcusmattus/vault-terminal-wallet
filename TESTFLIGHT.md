@@ -1,5 +1,8 @@
 # TestFlight Submission Runbook
 
+> **Status: demo build.** The wallet is simulated. Read
+> [Known review risks](#known-review-risks-for-this-app) before inviting testers.
+
 Step-by-step for pushing Vault Terminal Wallet to TestFlight. Steps marked
 **(local)** must be run from your own machine — they need credentials this
 repo's CI does not (and should not) hold.
@@ -38,8 +41,8 @@ Apple password / ASC API key is supplied at submit-time, not stored in the repo.
 
 ```bash
 npm install
-npx eas login                  # Expo account
-npx eas whoami                 # confirm
+npx eas-cli@latest login                  # Expo account
+npx eas-cli@latest whoami                 # confirm
 ```
 
 ---
@@ -47,8 +50,8 @@ npx eas whoami                 # confirm
 ## 3. **(local)** Initialise the EAS project
 
 ```bash
-npx eas init                   # creates extra.eas.projectId in app.json
-npx eas credentials            # let EAS manage your iOS distribution cert
+npx eas-cli@latest init                   # creates extra.eas.projectId in app.json
+npx eas-cli@latest credentials            # let EAS manage your iOS distribution cert
                                # + provisioning profile (recommended)
 ```
 
@@ -103,21 +106,38 @@ TestFlight cares about `buildNumber`.
 
 ## Known review risks for this app
 
-Apple guidelines that apply:
+**The current build is a demo.** Balances, history, KYC, risk scores, Face ID
+and sending are simulated. The app creates no wallet keys, signs nothing and
+has no receive address. Say so in the TestFlight test notes, and do not
+describe it to Apple or testers as a working wallet.
 
-- **§3.1.5(b) Cryptocurrencies** — self-custodial wallets are allowed but
-  reviewed carefully. Be prepared to explain custody model (keys stored in
-  Secure Enclave / `expo-secure-store`, never on a server).
-- **§1.4.2 Physical Harm** — financial app must be accurate; risk scores
-  must be substantiated.
-- **§5.1.1 Data Collection** — KYC means a privacy policy URL is mandatory.
-  Add it to the App Store Connect app record before submitting for review.
-- **Encryption export compliance** — `app.json` declares
-  `ITSAppUsesNonExemptEncryption: false` on the assumption that the app uses
-  only standard cryptography (ECDSA signing via ethers/viem, HTTPS) that is
-  exempt under EAR 740.17(b). If you add proprietary crypto, flip this to
-  `true` and provide an export compliance code.
+Relevant [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/):
+
+- **§3.1.5(i) Wallets** — apps that store virtual currency must be "offered by
+  developers enrolled as an organization". Check that your Apple Developer
+  account is an organization account, not an individual one, before planning
+  a real wallet release.
+- **§2.2 Beta Testing** — builds sent to TestFlight should be intended for
+  public release and follow the guidelines, so external Beta App Review may
+  reject a simulated wallet.
+- **§2.3.1 Accurate metadata** — do not promote features the app does not
+  have, such as custody, KYC or address risk checks.
+- **§5.1.1 Data Collection** — a privacy policy link is required in App Store
+  Connect and inside the app.
+
+**Encryption export compliance** — `app.json` declares
+`ITSAppUsesNonExemptEncryption: false`. The demo contains no wallet
+cryptography of its own. Review this answer again when key storage or
+transaction signing is added.
 
 Internal TestFlight (up to 100 internal testers from your team) does **not**
-require Beta App Review, so you can iterate freely before exposing to
-external testers.
+require Beta App Review.
+
+## Before this can hold real funds
+
+- Generate keys on the device and store them securely.
+- Derive receive addresses from those keys and show a real, scannable QR code.
+- Sign and broadcast transactions, and read balances from the network.
+- Replace the simulated Face ID and fixed demo PIN, and require unlock before
+  any wallet screen opens.
+- Remove `components/DemoBanner.tsx` only when all of the above is done.

@@ -23,7 +23,6 @@ export interface AppState {
   kyc: 'FULL_VERIFIED' | 'BASIC_VERIFIED' | 'UNVERIFIED' | 'RESTRICTED' | 'SUSPENDED';
   balanceEth: number;
   ethPrice: number;
-  address: string;
   txs: Transaction[];
   biometricEnabled: boolean;
   pinEnabled: boolean;
@@ -49,7 +48,6 @@ export const useAppStore = create<AppState>((set) => ({
   kyc: 'FULL_VERIFIED',
   balanceEth: 1.38204,
   ethPrice: 3489.00,
-  address: '0x4f3a8b2c9d2e1f07a6b39f04c2a18d3e10b4f3a8b',
   txs: initialTxs,
   biometricEnabled: true,
   pinEnabled: true,

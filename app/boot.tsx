@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { LogoMark, VaultButton, BlinkCursor, PromptLine } from '../components';
+import { DemoBanner, LogoMark, VaultButton, BlinkCursor, PromptLine } from '../components';
 import { Colors } from '../constants/colors';
 
 const BrandLockup: React.FC<{ accent: string; brandTop: string; brandBottom: string; tagline: string; big?: boolean }> = ({
@@ -38,14 +38,14 @@ const ClassicBoot: React.FC<{ accent: string; onComplete: () => void }> = ({ acc
   const [showEnter, setShowEnter] = useState(false);
 
   const bootLines = [
-    { text: 'vault-terminal v2.4.1 — secure boot', color: Colors.textMuted },
-    { text: 'initializing encrypted keystore...', color: Colors.textMuted },
-    { text: 'loading biometric layer...', color: Colors.textMuted },
-    { text: 'checking device binding...', color: Colors.textMuted },
-    { text: 'address risk engine: ONLINE', color: accent },
-    { text: 'kyc provider: CONNECTED', color: accent },
-    { text: 'establishing secure session...', color: Colors.textMuted },
-    { text: 'vault ready.', color: accent, bold: true },
+    { text: 'vault-terminal v2.4.1 — demo boot', color: Colors.textMuted },
+    { text: 'loading sample wallet data...', color: Colors.textMuted },
+    { text: 'simulating biometric layer...', color: Colors.textMuted },
+    { text: 'simulating device binding...', color: Colors.textMuted },
+    { text: 'address risk engine: SIMULATED', color: accent },
+    { text: 'kyc provider: SIMULATED', color: accent },
+    { text: 'starting demo session...', color: Colors.textMuted },
+    { text: 'demo ready.', color: accent, bold: true },
   ];
 
   useEffect(() => {
@@ -69,7 +69,7 @@ const ClassicBoot: React.FC<{ accent: string; onComplete: () => void }> = ({ acc
           accent={accent}
           brandTop="VAULT"
           brandBottom="TERMINAL"
-          tagline="SECURE CRYPTO WALLET"
+          tagline="CRYPTO WALLET DEMO"
         />
       </View>
       <View style={styles.bootLog}>
@@ -95,7 +95,7 @@ const ClassicBoot: React.FC<{ accent: string; onComplete: () => void }> = ({ acc
       {showEnter && (
         <View style={[styles.enterSection, { paddingBottom: 32 + insets.bottom }]}>
           <VaultButton onPress={onComplete}>ENTER VAULT</VaultButton>
-          <Text style={styles.biometricHint}>BIOMETRIC AUTH REQUIRED</Text>
+          <Text style={styles.biometricHint}>SIMULATED BIOMETRIC AUTH</Text>
         </View>
       )}
     </View>
@@ -131,7 +131,7 @@ const MinimalBoot: React.FC<{ accent: string; onComplete: () => void }> = ({ acc
         accent={accent}
         brandTop="VAULT"
         brandBottom="TERMINAL"
-        tagline="SECURE CRYPTO WALLET"
+        tagline="CRYPTO WALLET DEMO"
         big
       />
       <View style={styles.progressSection}>
@@ -160,6 +160,7 @@ const MinimalBoot: React.FC<{ accent: string; onComplete: () => void }> = ({ acc
 
 export default function TerminalBoot() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const accent = Colors.greenPrimary;
   const [variant] = useState<'classic' | 'minimal'>('classic');
 
@@ -168,7 +169,8 @@ export default function TerminalBoot() {
   };
 
   return (
-    <View style={styles.fullScreen}>
+    <View style={[styles.fullScreen, { paddingTop: insets.top }]}>
+      <DemoBanner />
       {variant === 'classic' ? (
         <ClassicBoot accent={accent} onComplete={handleComplete} />
       ) : (

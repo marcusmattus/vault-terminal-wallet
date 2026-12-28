@@ -75,7 +75,7 @@ export default function SendCrypto() {
       <AppStatusBar />
       <ScreenHeader
         title="Send Crypto"
-        subtitle="> risk engine active"
+        subtitle="> simulated — nothing is sent"
         onBack={() => router.back()}
       />
 
@@ -187,11 +187,11 @@ export default function SendCrypto() {
             <TerminalCard glow>
               <Text style={styles.summaryLabel}>TRANSACTION SUMMARY</Text>
               {[
-                ['FROM', '0x4f3a8b...9d2e'],
+                ['FROM', 'DEMO WALLET'],
                 ['TO', address || '0xAb1C3d...77fF'],
                 ['AMOUNT', `${amount || '0.15'} ETH`],
                 ['VALUE', `≈ $${((parseFloat(amount) || 0.15) * ethPrice).toFixed(2)} USD`],
-                ['NETWORK', 'ETHEREUM MAINNET'],
+                ['NETWORK', 'ETHEREUM (SIMULATED)'],
                 ['FEE', '~0.00142 ETH'],
               ].map(([k, v]) => (
                 <View key={k} style={styles.summaryRow}>
@@ -205,7 +205,7 @@ export default function SendCrypto() {
                 <RiskBadge score={riskScore} />
               </View>
             </TerminalCard>
-            <VaultButton onPress={commitTx}>CONFIRM & SIGN</VaultButton>
+            <VaultButton onPress={commitTx}>SIMULATE SEND</VaultButton>
             <VaultButton variant="ghost" onPress={() => setStep('form')}>CANCEL</VaultButton>
           </>
         )}
@@ -213,13 +213,12 @@ export default function SendCrypto() {
         {/* Success */}
         {step === 'success' && (
           <TerminalCard glow style={styles.successCard}>
-            <Text style={styles.successTitle}>TRANSACTION SENT</Text>
+            <Text style={styles.successTitle}>SIMULATION COMPLETE</Text>
             <View style={styles.successLog}>
-              <PromptLine>transaction broadcast to network</PromptLine>
-              <PromptLine>awaiting confirmation...</PromptLine>
-              <PromptLine color={Colors.greenPrimary}>risk cleared [12/100]</PromptLine>
+              <PromptLine>no transaction was signed or sent</PromptLine>
+              <PromptLine>demo balance updated</PromptLine>
+              <PromptLine color={Colors.greenPrimary}>sample risk score [12/100]</PromptLine>
             </View>
-            <Text style={styles.txHash}>tx: 0x8f2a...d91c</Text>
             <VaultButton small onPress={() => router.back()}>BACK TO WALLET</VaultButton>
           </TerminalCard>
         )}
@@ -427,11 +426,5 @@ const styles = StyleSheet.create({
   },
   successLog: {
     marginBottom: 16,
-  },
-  txHash: {
-    fontFamily: 'System',
-    fontSize: 10,
-    color: Colors.textDim,
-    marginBottom: 20,
   },
 });

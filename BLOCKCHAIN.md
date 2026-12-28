@@ -1,5 +1,11 @@
 # Blockchain Integration Documentation
 
+> **Demo only.** This app is a design prototype. Balances, transactions, risk
+> scans, KYC and Face ID are simulated. It holds no keys and has no receive
+> address, so never send funds to it.
+>
+> The QR code and address display described below have been removed.
+
 ## Overview
 
 Vault Terminal Wallet supports multiple blockchain networks with comprehensive security scanning and risk analysis. The multi-chain architecture is designed to be extensible, allowing easy addition of new blockchain networks.

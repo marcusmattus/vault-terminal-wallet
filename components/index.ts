@@ -1,4 +1,6 @@
 export { AppStatusBar } from './StatusBar';
+export { DemoBanner } from './DemoBanner';
+export { NoReceiveAddress } from './NoReceiveAddress';
 export { TerminalCard } from './TerminalCard';
 export { VaultButton } from './VaultButton';
 export { ScreenHeader } from './ScreenHeader';
