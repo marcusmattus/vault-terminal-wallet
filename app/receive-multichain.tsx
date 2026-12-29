@@ -12,7 +12,7 @@ export default function ReceiveMultiChain() {
   const activeChain = getActiveChain();
 
   const handleNavigate = (screen: string) => {
-    router.push(`/${screen}`);
+    router.push(`/${screen === 'wallet' ? 'index-multichain' : screen}`);
   };
 
   return (

@@ -13,6 +13,7 @@ export default function WalletDashboard() {
   const usdTotal = balanceEth * ethPrice;
 
   const handleNavigate = (screen: string) => {
+    if (screen === 'wallet') return; // already on this tab
     router.push(`/${screen}`);
   };
 
