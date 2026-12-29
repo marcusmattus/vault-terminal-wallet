@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path, Circle, Polyline, Line } from 'react-native-svg';
-import { useRouter } from 'expo-router';
 import { AppStatusBar, LogoMark, VaultButton } from '../components';
 import { useAppStore } from '../store/appStore';
 import { Colors } from '../constants/colors';
 
 export default function Unlock() {
-  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { setUnlocked } = useAppStore();
   const [mode, setMode] = useState<'face' | 'pin'>('face');
@@ -24,7 +22,6 @@ export default function Unlock() {
       setFaceState('ok');
       setTimeout(() => {
         setUnlocked(true);
-        router.replace('/');
       }, 600);
     }, 1600);
   };
@@ -45,7 +42,6 @@ export default function Unlock() {
           setFaceState('ok');
           setTimeout(() => {
             setUnlocked(true);
-            router.replace('/');
           }, 400);
         } else {
           setError(true);

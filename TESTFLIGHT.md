@@ -138,6 +138,6 @@ require Beta App Review.
 - Generate keys on the device and store them securely.
 - Derive receive addresses from those keys and show a real, scannable QR code.
 - Sign and broadcast transactions, and read balances from the network.
-- Replace the simulated Face ID and fixed demo PIN, and require unlock before
-  any wallet screen opens.
+- Replace the simulated Face ID and fixed demo PIN, and lock again when the app
+  goes to the background.
 - Remove `components/DemoBanner.tsx` only when all of the above is done.

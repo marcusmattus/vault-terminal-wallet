@@ -42,14 +42,14 @@ export default function WalletDashboard() {
 
         {/* Quick Actions */}
         <View style={styles.actionsGrid}>
-          <VaultButton variant="primary" small onPress={() => handleNavigate('send')}>
+          <VaultButton variant="primary" small style={styles.actionButton} onPress={() => handleNavigate('send')}>
             <Svg width="14" height="14" viewBox="0 0 24 24" fill="none">
               <Line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
               <Polygon points="22 2 15 22 11 13 2 9 22 2" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
             </Svg>
             <Text>SEND</Text>
           </VaultButton>
-          <VaultButton variant="outline" small onPress={() => handleNavigate('receive')}>
+          <VaultButton variant="outline" small style={styles.actionButton} onPress={() => handleNavigate('receive')}>
             <Svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
               <Polyline points="8 17 12 21 16 17"/>
               <Line x1="12" y1="12" x2="12" y2="21"/>
@@ -193,6 +193,9 @@ const styles = StyleSheet.create({
   actionsGrid: {
     flexDirection: 'row',
     gap: 8,
+  },
+  actionButton: {
+    flex: 1,
   },
   sectionLabel: {
     fontFamily: 'System',
