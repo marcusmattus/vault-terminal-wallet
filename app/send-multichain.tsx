@@ -100,7 +100,7 @@ export default function SendMultiChain() {
   };
 
   const handleNavigate = (screen: string) => {
-    router.push(`/${screen}`);
+    router.push(`/${screen === 'wallet' ? 'index-multichain' : screen}`);
   };
 
   return (
